@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yannick Koudjodji — Optimizing Website for people and bots</title>
+  <meta name="description" content="Yannick Koudjodji — personal portfolio and blog.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a1929'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='%23d4af37' font-family='serif'>Y</text></svg>">
+</head>
+<body>
+
+  <!-- ========== NAV ========== -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__brand">Yannick Koudjodji</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <header class="hero" id="top">
+    <div class="hero__inner">
+      <p class="hero__eyebrow">Hello, I'm</p>
+      <h1 class="hero__name">Yannick Koudjodji</h1>
+      <p class="hero__tagline">Optimizing Website for people and bots</p>
+      <div class="hero__actions">
+        <a href="#contact" class="btn btn--primary">Get in touch</a>
+        <a href="#blog" class="btn btn--ghost">Read my blog</a>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <span>Scroll</span>
+      <div class="hero__scroll-dot"></div>
+    </div>
+  </header>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="section about" id="about">
+    <div class="container">
+      <h2 class="section-title">About</h2>
+      <div class="about__grid">
+        <div class="about__text">
+          <p>
+            I build websites that perform well for real visitors and rank well for search
+            engines — without cutting corners on either side. My focus is on fast load
+            times, clear information architecture, and technical SEO that actually moves
+            the needle.
+          </p>
+          <p>
+            I care about the full stack of web quality: Core Web Vitals, structured data,
+            crawlability, accessibility, and content that deserves to be found.
+          </p>
+          <div class="about__skills">
+            <span class="tag">SEO</span>
+            <span class="tag">Core Web Vitals</span>
+            <span class="tag">Web Performance</span>
+            <span class="tag">Technical SEO</span>
+            <span class="tag">Accessibility</span>
+            <span class="tag">Structured Data</span>
+          </div>
+        </div>
+        <div class="about__aside">
+          <div class="stat"><span class="stat__num">100+</span><span class="stat__label">websites optimized</span></div>
+          <div class="stat"><span class="stat__num">15+</span><span class="stat__label">countries reached</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section class="section projects" id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects__grid">
+        <!-- PROJECT CARD 1 -->
+        <article class="card">
+          <div class="card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="card__body">
+            <span class="card__tag">Performance</span>
+            <h3 class="card__title">Website Speed Audit Framework</h3>
+            <p class="card__desc">
+              A repeatable audit process covering Core Web Vitals, render-blocking
+              resources, image optimization, and caching strategy.
+            </p>
+            <div class="card__links">
+              <a href="#" class="link" target="_blank" rel="noopener noreferrer">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT CARD 2 -->
+        <article class="card">
+          <div class="card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M16 8l4-4-2 6-4-2-2 4z"/></svg>
+          </div>
+          <div class="card__body">
+            <span class="card__tag">SEO</span>
+            <h3 class="card__title">Technical SEO Overhaul</h3>
+            <p class="card__desc">
+              Crawlability, indexation, structured data, canonical strategy, and
+              internal linking — rebuilt from the ground up.
+            </p>
+            <div class="card__links">
+              <a href="#" class="link" target="_blank" rel="noopener noreferrer">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT CARD 3 -->
+        <article class="card">
+          <div class="card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="card__body">
+            <span class="card__tag">Accessibility</span>
+            <h3 class="card__title">Accessible E-Commerce Redesign</h3>
+            <p class="card__desc">
+              WCAG 2.1 AA-compliant redesign with keyboard navigation, screen reader
+              testing, and meaningful focus management.
+            </p>
+            <div class="card__links">
+              <a href="#" class="link" target="_blank" rel="noopener noreferrer">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BLOG ========== -->
+  <section class="section blog" id="blog">
+    <div class="container">
+      <h2 class="section-title">Writing</h2>
+      <div class="blog__list" id="blogList">
+        <!-- Blog posts are injected here by blog.js -->
+      </div>
+      <div class="blog__more">
+        <a href="#" class="btn btn--ghost" id="blogAll">All posts <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact__grid">
+        <div class="contact__text">
+          <h2 class="section-title">Let's work together</h2>
+          <p>
+            Have a project, a question, or just want to say hello? Fill in the form
+            and I'll get back to you.
+          </p>
+          <div class="contact__social">
+            <a href="mailto:yannick@example.com" class="social-link" aria-label="Email">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
+              <span>yannick@example.com</span>
+            </a>
+            <a href="https://github.com/yannickkoudjodji" class="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.47 16 2.09 13 2.09 11 2.09 7.5 4.77A5.44 5.44 0 0 0 6.5 13a5.07 5.07 0 0 0 5.5 5.5c1.21.24 2.37.34 3.51.34 1.14 0 2.28-.09 3.41-.26a5.44 5.44 0 0 0-3.51-5.5z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://linkedin.com/in/yannickkoudjodji" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm" action="https://formspree.io/f/your-form-id" method="POST">
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required placeholder="Yannick Koudjodji">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required placeholder="you@example.com">
+            </div>
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Project inquiry">
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Send message</button>
+          <p class="form-note">I aim to reply within 2 business days.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__copy">&copy; 2026 Yannick Koudjodji. All rights reserved.</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#blog">Writing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="blog.js"></script>
+  <script src="form.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
