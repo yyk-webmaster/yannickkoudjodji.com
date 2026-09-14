@@ -175,7 +175,7 @@ h1, h2, h3, h4 {
 }
 
 /* =========================================================
-   HERO
+   HERO — understated, logo kept modest
    ========================================================= */
 .hero {
   min-height: 100vh;
@@ -198,6 +198,12 @@ h1, h2, h3, h4 {
   pointer-events: none;
 }
 .hero__inner { position: relative; z-index: 1; }
+.hero__logo {
+  width: clamp(130px, 20vw, 200px);
+  margin-bottom: 28px;
+  opacity: 0.95;
+  image-rendering: crisp-edges;
+}
 .hero__eyebrow {
   font-size: 0.92rem;
   color: var(--gold);
@@ -208,15 +214,15 @@ h1, h2, h3, h4 {
   opacity: 0.85;
 }
 .hero__name {
-  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
   margin-bottom: 16px;
+  color: var(--on-dark);
 }
-.hero__name { color: var(--on-dark); }
 .hero__tagline {
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
-  max-width: 44ch;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  max-width: 48ch;
   color: var(--muted);
-  margin-bottom: 40px;
+  margin-bottom: 36px;
   line-height: 1.6;
 }
 .hero__actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
@@ -253,12 +259,12 @@ h1, h2, h3, h4 {
    SECTION common
    ========================================================= */
 .section {
-  padding: 96px 0;
+  padding: 88px 0;
 }
 .section-title {
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
   text-align: center;
-  margin-bottom: 56px;
+  margin-bottom: 48px;
   position: relative;
   display: inline-block;
   padding-bottom: 14px;
@@ -269,27 +275,61 @@ h1, h2, h3, h4 {
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  width: 48px;
+  width: 44px;
   height: 3px;
   background: var(--gold);
   border-radius: 2px;
 }
 
 /* =========================================================
-   ABOUT
+   ABOUT — profile photo + bio, experience folded in
    ========================================================= */
 .about__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
   align-items: start;
 }
-.about__text p { color: var(--muted); margin-bottom: 18px; }
+.about__avatar {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 0 6px rgba(10,25,41,0.7), var(--shadow);
+  margin: 0 auto 10px;
+  display: block;
+}
+.about__avatar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.about__caption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.about__text p {
+  color: var(--muted);
+  margin-bottom: 16px;
+  max-width: 62ch;
+}
+.about__text strong { color: var(--on-dark); }
+.about__link {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(212,175,55,0.4);
+  transition: text-decoration-color var(--transition);
+}
+.about__link:hover { text-decoration-color: var(--gold); }
 .about__skills {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 32px;
+  margin-top: 28px;
 }
 .tag {
   padding: 6px 14px;
@@ -300,36 +340,21 @@ h1, h2, h3, h4 {
   font-size: 0.85rem;
   font-weight: 500;
 }
-.about__aside {
-  display: grid;
-  gap: 24px;
-}
-.stat {
-  background: var(--navy-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  text-align: center;
-}
-.stat__num {
-  display: block;
-  font-family: 'Playfair Display', serif;
-  font-size: 2.4rem;
-  color: var(--gold);
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-.stat__label {
-  font-size: 0.88rem;
+.about__note {
+  font-size: 0.85rem;
   color: var(--muted);
+  margin-top: 22px;
+  line-height: 1.55;
+  max-width: 62ch;
 }
 
 @media (max-width: 760px) {
-  .about__grid { grid-template-columns: 1fr; gap: 32px; }
+  .about__grid { grid-template-columns: 1fr; gap: 28px; }
+  .about__avatar { width: 180px; height: 180px; }
 }
 
 /* =========================================================
-   PROJECTS
+   PROJECTS — generic template cards
    ========================================================= */
 .projects__grid {
   display: grid;
@@ -371,7 +396,7 @@ h1, h2, h3, h4 {
   display: block;
 }
 .card__title {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   margin-bottom: 10px;
 }
 .card__desc {
@@ -401,7 +426,7 @@ h1, h2, h3, h4 {
 }
 
 /* =========================================================
-   BLOG
+   BLOG — placeholder posts
    ========================================================= */
 .blog__list {
   display: grid;
@@ -439,7 +464,7 @@ h1, h2, h3, h4 {
 }
 .blog__title {
   font-family: 'Playfair Display', serif;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   color: var(--on-dark);
   margin-bottom: 10px;
   line-height: 1.35;
@@ -474,16 +499,16 @@ h1, h2, h3, h4 {
 .contact__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 64px;
+  gap: 56px;
   align-items: start;
 }
-.section-title { margin-bottom: 24px; }
+.section-title { margin-bottom: 22px; }
 .contact__text p { color: var(--muted); margin-top: 0; }
 .contact__social {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 32px;
+  gap: 14px;
+  margin-top: 28px;
 }
 .social-link {
   display: flex;
@@ -502,8 +527,8 @@ h1, h2, h3, h4 {
   background: rgba(212,175,55,0.05);
 }
 
-.contact-form { display: flex; flex-direction: column; gap: 18px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field label {
   font-size: 0.85rem;
@@ -526,7 +551,7 @@ h1, h2, h3, h4 {
   border-color: var(--gold);
   box-shadow: 0 0 0 3px rgba(212,175,55,0.15);
 }
-.field textarea { resize: vertical; min-height: 120px; }
+.field textarea { resize: vertical; min-height: 110px; }
 
 .form-note { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
 
@@ -540,12 +565,12 @@ h1, h2, h3, h4 {
    ========================================================= */
 .footer {
   border-top: 1px solid var(--border);
-  padding: 32px 0;
+  padding: 30px 0 36px;
 }
-.footer__copy { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+.footer__copy { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; text-align: center; }
 .footer__links {
   display: flex;
-  gap: 24px;
+  gap: 22px;
   justify-content: center;
   flex-wrap: wrap;
 }
@@ -557,7 +582,7 @@ h1, h2, h3, h4 {
 .footer__links a:hover { color: var(--gold); }
 
 /* =========================================================
-   Scroll-triggered fade-in (lightweight)
+   Scroll-triggered fade-in
    ========================================================= */
 .fade-in {
   opacity: 0;
