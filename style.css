@@ -557,6 +557,39 @@ h1, h2, h3, h4 {
 
 .form-note { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
 
+/* Form status messages (success / error / hidden) */
+.form-status {
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  min-height: 1.4em;
+  transition: opacity 0.2s ease;
+}
+.form-status--hidden {
+  opacity: 0;
+  visibility: hidden;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  overflow: hidden;
+}
+.form-status--success {
+  color: #c8d8b0;
+  background: rgba(154,181,138,0.08);
+  border-color: rgba(154,181,138,0.25);
+}
+.form-status--error {
+  color: #f5a3a3;
+  background: rgba(245,180,180,0.08);
+  border-color: rgba(245,180,180,0.25);
+}
+.form-status:focus {
+  outline: none;
+}
+
 @media (max-width: 760px) {
   .contact__grid { grid-template-columns: 1fr; gap: 32px; }
   .form-row { grid-template-columns: 1fr; }

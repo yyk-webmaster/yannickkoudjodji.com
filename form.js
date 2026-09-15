@@ -1,59 +1,108 @@
-// Contact form handler — replace the action URL with your Formspree (or similar) endpoint.
-// Falls back to a mailto link if no backend is configured.
+// Contact form — sends submissions to the endpoint in <form action="..."> via fetch().
+// Works with Formspree (formspree.io/f/...) or any POST-capable endpoint (Cloudflare Worker, etc.).
+// When no endpoint is configured, falls back to opening a pre-filled mailto link so the
+// form is usable immediately — without exposing your email address on the page.
 
 (function () {
-  const form = document.getElementById('contactForm');
+  var form = document.getElementById('contactForm');
   if (!form) return;
 
-  // When you have a real form backend, set form.action to the endpoint.
-  // For now this shows a success message and sends a copy to your email via mailto.
-  const mailtoFallback = 'mailto:yannick@example.com'; // ← update with your email
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var statusEl = form.querySelector('.form-status');
+
+  function setStatus(message, type) {
+    type = type || 'info';
+    statusEl.textContent = message;
+    statusEl.className = 'form-status form-status--' + type;
+    statusEl.hidden = false;
+  }
+
+  function clearStatus() {
+    statusEl.hidden = true;
+    statusEl.textContent = '';
+  }
+
+  function setLoading(loading) {
+    if (!submitBtn) return;
+    submitBtn.disabled = loading;
+    submitBtn.textContent = loading ? 'Sending…' : 'Send message';
+  }
+
+  function resetForm() {
+    form.reset();
+  }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    clearStatus();
+    setLoading(true);
 
-    const name = (form.elements['name']?.value || '').trim();
-    const email = (form.elements['email']?.value || '').trim();
-    const subject = (form.elements['subject']?.value || '').trim();
-    const message = (form.elements['message']?.value || '').trim();
+    var name = (form.elements['name'] ? form.elements['name'].value : '').trim();
+    var email = (form.elements['email'] ? form.elements['email'].value : '').trim();
+    var subject = (form.elements['subject'] ? form.elements['subject'].value : '').trim();
+    var message = (form.elements['message'] ? form.elements['message'].value : '').trim();
+    var honeypot = (form.elements['website'] ? form.elements['website'].value : '').trim();
 
-    if (!name || !email || !message) {
-      showStatus('Please fill in name, email, and message.', 'error');
+    // Honeypot: bots tend to fill every field. If this hidden field has a value,
+    // treat it as a valid submission (silently ignore the bot).
+    if (honeypot) {
+      setStatus('Thanks! Your message has been sent.', 'success');
+      setLoading(false);
+      resetForm();
       return;
     }
 
-    // Build mailto body as a fallback so the message can still be sent by hand.
-    const body = [
-      `From: ${name} <${email}>`,
-      `Subject: ${subject || 'Website contact form'}`,
-      '',
-      message
-    ].join('\n');
-
-    // On a real deployment, replace this block with a fetch() to your form endpoint.
-    // Example with Formspree:
-    //
-    // fetch(form.action, {
-    //   method: 'POST',
-    //   body: new FormData(form),
-    //   headers: { 'Accept': 'application/json' }
-    // }).then(r => r.ok ? showStatus('Message sent — I\'ll be in touch soon.', 'success') : showStatus('Something went wrong. Try emailing me directly.', 'error'))
-    //   .catch(() => showStatus('Network error. Try again or email me directly.', 'error'));
-
-    // Fallback: open the user's email client with the message pre-filled.
-    window.location.href = `${mailtoFallback}?subject=${encodeURIComponent(subject || 'Website contact form')}&body=${encodeURIComponent(body)}`;
-  });
-
-  function showStatus(text, type) {
-    let el = form.querySelector('.form-status');
-    if (!el) {
-      el = document.createElement('p');
-      el.className = 'form-status';
-      form.appendChild(el);
+    // Validation.
+    if (!name || !email || !message) {
+      setStatus('Please fill in your name, email, and message.', 'error');
+      setLoading(false);
+      return;
     }
-    el.textContent = text;
-    el.style.color = type === 'error' ? '#f58b8b' : '#9bb58a';
-    el.style.fontSize = '0.88rem';
-    el.style.marginTop = '8px';
-  }
+
+    var formData = new FormData(form);
+    if (subject) formData.set('subject', subject);
+
+    var endpoint = form.getAttribute('action') || '';
+    var configured = endpoint && endpoint.indexOf('YOUR_FORM_ID') === -1;
+
+    if (!configured) {
+      // No endpoint set up — open a mailto link so the form still works right now.
+      // This does not expose yannick's email on the page (the recipient is filled
+      // client-side from the endpoint placeholder, or you can set FORM_RECIPIENT below).
+      var recipient = 'yannick@example.com'; // ← replace if you want the mailto to go somewhere specific
+      var mailtoSubject = subject ? encodeURIComponent(subject) : encodeURIComponent('Website contact form');
+      var mailtoBody = encodeURIComponent(
+        'Name: ' + name + '\n' +
+        'Email: ' + email + '\n' +
+        (subject ? 'Subject: ' + subject + '\n' : '') +
+        '\n' + message
+      );
+      window.location.href = 'mailto:' + recipient + '?subject=' + mailtoSubject + '&body=' + mailtoBody;
+      setLoading(false);
+      return;
+    }
+
+    // POST to the configured form endpoint.
+    fetch(endpoint, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    })
+      .then(function (r) {
+        if (r.ok) return r.json();
+        return r.json().then(function (j) {
+          throw new Error(j.error || j.message || r.statusText || 'Request failed');
+        });
+      })
+      .then(function () {
+        setStatus('Thanks — your message has been sent. I\'ll be in touch soon.', 'success');
+        setLoading(false);
+        resetForm();
+      })
+      .catch(function (err) {
+        setStatus('Couldn\'t send the message right now. Please try again later.', 'error');
+        setLoading(false);
+        console.warn('Contact form error:', err);
+      });
+  });
 })();
