@@ -617,6 +617,42 @@ h1, h2, h3, h4 {
 .footer__links a:hover { color: var(--gold); }
 
 /* =========================================================
+   LEGAL PAGE
+   ========================================================= */
+.legal-page {
+  min-height: 100vh;
+  padding: 72px 0 64px;
+}
+.legal-page__back {
+  display: inline-block;
+  color: var(--gold);
+  margin-bottom: 32px;
+}
+.legal-page__title {
+  display: block;
+  text-align: left;
+  margin-bottom: 40px;
+}
+.legal-page__title::after {
+  left: 0;
+  transform: none;
+}
+.legal-page__content {
+  max-width: 720px;
+}
+.legal-page__content h2 {
+  font-size: 1.25rem;
+  margin: 32px 0 10px;
+}
+.legal-page__content p {
+  color: var(--off-white);
+  margin: 0 0 12px;
+}
+.legal-page__placeholder {
+  color: var(--gold-soft) !important;
+}
+
+/* =========================================================
    Scroll-triggered fade-in
    ========================================================= */
 .fade-in {
