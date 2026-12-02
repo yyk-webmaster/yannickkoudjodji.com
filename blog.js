@@ -5,32 +5,32 @@ const posts = [
   {
     slug: "speed-first-seo-why-perf-matters",
     date: "2026-09-01",
-    title: "Speed-first SEO: why Core Web Vitals still matter",
-    excerpt: "A practical look at the relationship between page speed, user experience, and search ranking — and what I actually fix first when a site is slow.",
+    title: "Placeholder Post A",
+    excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     readMore: "#",
     img: null
   },
   {
     slug: "crawlability-checklist-2026",
     date: "2026-08-14",
-    title: "The crawlability checklist I run on every new site",
-    excerpt: "From robots.txt to canonical tags, here's the systematic crawlability review I do before a site goes live — and the mistakes most teams miss.",
+    title: "Placeholder Post B",
+    excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     readMore: "#",
     img: null
   },
   {
     slug: "structured-data-that-actually-works",
     date: "2026-07-28",
-    title: "Structured data that actually works (without the hype)",
-    excerpt: "JSON-LD is easy to add and harder to get right. Here's how to choose the right schema types and validate them without spending a week on it.",
+    title: "Placeholder Post C",
+    excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     readMore: "#",
     img: null
   },
   {
     slug: "seo-vs-ux-no-win",
     date: "2026-07-09",
-    title: "SEO vs UX: why it's not a choice",
-    excerpt: "The old framing of 'optimize for bots or users' is a false tradeoff. Good SEO and good UX come from the same fundamentals — I explain why.",
+    title: "Placeholder Post D",
+    excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     readMore: "#",
     img: null
   }
